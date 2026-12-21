@@ -631,7 +631,7 @@ h1 {
   border: 1px solid #d7e0ec;
   border-radius: 22px;
   background: #ffffff;
-  box-shadow: 0 24px 60px rgb(30 41 59 / 14%);
+  box-shadow: 0 24px 60px rgb(30 41 59 / 1.4%);
 }
 
 .login-logo {
