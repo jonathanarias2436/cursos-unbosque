@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirigiendo...</title>
+  </head>
+  <body>
+    <script>
+      const base = "/cursos-unbosque/";
+      const ruta = window.location.pathname.slice(base.length);
+      const destino = `${base}?redirect=${encodeURIComponent(
+        ruta + window.location.search + window.location.hash,
+      )}`;
+
+      window.location.replace(destino);
+    </script>
+  </body>
+</html>
