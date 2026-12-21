@@ -1,8 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { areas } from "../data/taxonomia";
 import { useAuth } from "../auth/AuthContext";
 import { crearRutaEntrada } from "../utils/rutas";
+import { areasInstitucionales } from "../data/areasInstitucionales";
 
 type SidebarProps = {
   abierto: boolean;
@@ -11,7 +18,7 @@ type SidebarProps = {
 };
 
 export function Sidebar({ abierto, colapsado, cerrar }: SidebarProps) {
-  const { usuario, cerrarSesion } = useAuth();
+  const { usuario, actualizarPerfil, cerrarSesion } = useAuth();
   const [consulta, setConsulta] = useState("");
   const [areasAbiertas, setAreasAbiertas] = useState<Set<string>>(
     () => new Set(areas.map((area) => area.id)),
@@ -21,6 +28,10 @@ export function Sidebar({ abierto, colapsado, cerrar }: SidebarProps) {
   );
   const inputRef = useRef<HTMLInputElement>(null);
   const ubicacion = useLocation();
+  const [perfilAbierto, setPerfilAbierto] = useState(false);
+  const [nombres, setNombres] = useState("");
+  const [apellidos, setApellidos] = useState("");
+  const [area, setArea] = useState("");
 
   useEffect(() => {
     const manejarTecla = (evento: KeyboardEvent) => {
@@ -29,7 +40,9 @@ export function Sidebar({ abierto, colapsado, cerrar }: SidebarProps) {
         inputRef.current?.focus();
       }
       if (evento.key === "Escape") {
-        if (consulta) {
+        if (perfilAbierto) {
+          setPerfilAbierto(false);
+        } else if (consulta) {
           setConsulta("");
         } else {
           cerrar();
@@ -39,7 +52,7 @@ export function Sidebar({ abierto, colapsado, cerrar }: SidebarProps) {
 
     window.addEventListener("keydown", manejarTecla);
     return () => window.removeEventListener("keydown", manejarTecla);
-  }, [consulta, cerrar]);
+  }, [consulta, perfilAbierto, cerrar]);
 
   useEffect(() => {
     const areaActiva = areas.find((area) =>
@@ -141,6 +154,19 @@ export function Sidebar({ abierto, colapsado, cerrar }: SidebarProps) {
       }
       return siguiente;
     });
+  };
+
+  const abrirPerfil = () => {
+    setNombres(usuario?.nombres || "");
+    setApellidos(usuario?.apellidos || "");
+    setArea(usuario?.area || "");
+    setPerfilAbierto(true);
+  };
+
+  const guardarPerfil = (evento: FormEvent<HTMLFormElement>) => {
+    evento.preventDefault();
+    actualizarPerfil(nombres, apellidos, area);
+    setPerfilAbierto(false);
   };
 
   return (
@@ -264,6 +290,18 @@ export function Sidebar({ abierto, colapsado, cerrar }: SidebarProps) {
         </nav>
         {usuario && (
           <div className="sidebar-session">
+            <div className="sidebar-profile">
+              <span>Perfil de usuario</span>
+              <strong>{usuario.nombre}</strong>
+              <small>{usuario.area || "Área no seleccionada"}</small>
+            </div>
+            <button
+              className="sidebar-profile-button"
+              type="button"
+              onClick={abrirPerfil}
+            >
+              Editar perfil
+            </button>
             <button
               className="sidebar-logout"
               type="button"
@@ -274,6 +312,74 @@ export function Sidebar({ abierto, colapsado, cerrar }: SidebarProps) {
           </div>
         )}
       </aside>
+      {perfilAbierto && (
+        <div className="profile-overlay" role="presentation">
+          <section
+            className="profile-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="profile-title"
+          >
+            <div className="profile-dialog-header">
+              <div>
+                <p className="eyebrow">Información personal</p>
+                <h2 id="profile-title">Editar perfil</h2>
+              </div>
+              <button
+                type="button"
+                aria-label="Cerrar perfil"
+                onClick={() => setPerfilAbierto(false)}
+              >
+                ×
+              </button>
+            </div>
+            <form onSubmit={guardarPerfil}>
+              <label htmlFor="perfil-nombres">Nombre(s)</label>
+              <input
+                id="perfil-nombres"
+                type="text"
+                value={nombres}
+                onChange={(evento) => setNombres(evento.target.value)}
+                required
+              />
+              <label htmlFor="perfil-apellidos">Apellido(s)</label>
+              <input
+                id="perfil-apellidos"
+                type="text"
+                value={apellidos}
+                onChange={(evento) => setApellidos(evento.target.value)}
+                required
+              />
+              <label htmlFor="perfil-area">Área a la que pertenece</label>
+              <select
+                id="perfil-area"
+                value={area}
+                onChange={(evento) => setArea(evento.target.value)}
+                required
+              >
+                <option value="">Seleccione un área</option>
+                {areasInstitucionales.map((nombreArea) => (
+                  <option key={nombreArea} value={nombreArea}>
+                    {nombreArea}
+                  </option>
+                ))}
+              </select>
+              <div className="profile-actions">
+                <button
+                  className="profile-cancel"
+                  type="button"
+                  onClick={() => setPerfilAbierto(false)}
+                >
+                  Cancelar
+                </button>
+                <button className="profile-save" type="submit">
+                  Guardar perfil
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+      )}
     </>
   );
 }

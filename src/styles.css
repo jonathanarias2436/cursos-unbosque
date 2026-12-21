@@ -341,20 +341,142 @@ a {
   background: var(--superficie-alt);
 }
 
+.sidebar-profile {
+  display: grid;
+  gap: 4px;
+  color: var(--texto);
+}
+
+.sidebar-profile > span {
+  color: var(--texto-suave);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sidebar-profile strong {
+  font-size: 0.94rem;
+}
+
+.sidebar-profile small {
+  color: var(--texto-suave);
+  font-size: 0.76rem;
+}
+
+.sidebar-profile-button,
 .sidebar-logout {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid var(--borde);
+  border: 1px solid #fd7519;
   border-radius: 9px;
-  color: var(--texto);
+  color: #fd7519;
   background: var(--superficie);
   cursor: pointer;
   font-weight: 700;
 }
 
+.sidebar-profile-button:hover,
 .sidebar-logout:hover {
-  border-color: var(--error);
-  color: var(--error);
+  border-color: #e86610;
+  color: #e86610;
+}
+
+.profile-overlay {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(15 23 42 / 48%);
+}
+
+.profile-dialog {
+  width: min(100%, 520px);
+  padding: 28px;
+  border: 1px solid #fd7519;
+  border-radius: 14px;
+  background: var(--superficie);
+  box-shadow: 0 24px 60px rgb(15 23 42 / 24%);
+}
+
+.profile-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.profile-dialog-header h2 {
+  margin: 0;
+  color: var(--texto);
+  font-size: 1.55rem;
+}
+
+.profile-dialog-header button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #fd7519;
+  border-radius: 9px;
+  color: #fd7519;
+  background: var(--superficie);
+  cursor: pointer;
+  font-size: 1.25rem;
+}
+
+.profile-dialog form {
+  display: grid;
+  gap: 10px;
+}
+
+.profile-dialog label {
+  color: var(--texto);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.profile-dialog input,
+.profile-dialog select {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  color: var(--texto);
+  background: var(--superficie-alt);
+}
+
+.profile-dialog input:focus,
+.profile-dialog select:focus {
+  border-color: #fd7519;
+  outline: none;
+}
+
+.profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.profile-actions button {
+  padding: 11px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.profile-cancel {
+  border: 1px solid var(--borde);
+  color: var(--texto);
+  background: var(--superficie);
+}
+
+.profile-save {
+  border: 1px solid #fd7519;
+  color: #fff;
+  background: #fd7519;
 }
 
 main {

@@ -10,11 +10,19 @@ import {
 type Usuario = {
   nombre: string;
   correo: string;
+  nombres: string;
+  apellidos: string;
+  area: string;
 };
 
 type AuthContextValue = {
   usuario: Usuario | null;
   iniciarSesionSimulada: (correo: string) => string | null;
+  actualizarPerfil: (
+    nombres: string,
+    apellidos: string,
+    area: string,
+  ) => void;
   cerrarSesion: () => void;
 };
 
@@ -25,7 +33,20 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 const leerSesion = (): Usuario | null => {
   try {
     const valor = localStorage.getItem(SESION_KEY);
-    return valor ? (JSON.parse(valor) as Usuario) : null;
+    if (!valor) return null;
+
+    const usuario = JSON.parse(valor) as Partial<Usuario>;
+    if (!usuario.nombre || !usuario.correo) return null;
+
+    const partesNombre = usuario.nombre.split(" ");
+    return {
+      nombre: usuario.nombre,
+      correo: usuario.correo,
+      nombres: usuario.nombres || partesNombre[0] || "",
+      apellidos:
+        usuario.apellidos || partesNombre.slice(1).join(" ") || "",
+      area: usuario.area || "",
+    };
   } catch {
     localStorage.removeItem(SESION_KEY);
     return null;
@@ -54,10 +75,35 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .map((parte) => parte.charAt(0).toUpperCase() + parte.slice(1))
         .join(" ");
 
-      const nuevoUsuario = { nombre: nombre || "Usuario institucional", correo };
+      const nuevoUsuario = {
+        nombre: nombre || "Usuario institucional",
+        correo,
+        nombres: nombre || "Usuario institucional",
+        apellidos: "",
+        area: "",
+      };
       localStorage.setItem(SESION_KEY, JSON.stringify(nuevoUsuario));
       setUsuario(nuevoUsuario);
       return null;
+    },
+    [],
+  );
+
+  const actualizarPerfil = useCallback(
+    (nombres: string, apellidos: string, area: string) => {
+      setUsuario((actual) => {
+        if (!actual) return null;
+
+        const actualizado = {
+          ...actual,
+          nombres: nombres.trim(),
+          apellidos: apellidos.trim(),
+          area,
+          nombre: `${nombres.trim()} ${apellidos.trim()}`.trim(),
+        };
+        localStorage.setItem(SESION_KEY, JSON.stringify(actualizado));
+        return actualizado;
+      });
     },
     [],
   );
@@ -68,8 +114,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const valor = useMemo(
-    () => ({ usuario, iniciarSesionSimulada, cerrarSesion }),
-    [usuario, iniciarSesionSimulada, cerrarSesion],
+    () => ({
+      usuario,
+      iniciarSesionSimulada,
+      actualizarPerfil,
+      cerrarSesion,
+    }),
+    [usuario, iniciarSesionSimulada, actualizarPerfil, cerrarSesion],
   );
 
   return <AuthContext.Provider value={valor}>{children}</AuthContext.Provider>;

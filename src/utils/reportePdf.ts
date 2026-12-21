@@ -6,6 +6,9 @@ type DatosReportePdf = {
   titulo: string;
   nombreUsuario: string;
   correo: string;
+  nombres: string;
+  apellidos: string;
+  area: string;
   totalPreguntas: number;
   calificacionActual: number;
   respuestasCorrectas: number;
@@ -39,6 +42,9 @@ export const generarReportePdf = async ({
   titulo,
   nombreUsuario,
   correo,
+  nombres,
+  apellidos,
+  area,
   totalPreguntas,
   calificacionActual,
   respuestasCorrectas,
@@ -90,6 +96,12 @@ export const generarReportePdf = async ({
   documento.text(`Usuario: ${nombreUsuario}`, margen, y);
   y += 6;
   documento.text(`Correo: ${correo}`, margen, y);
+  y += 6;
+  documento.text(`Nombre(s): ${nombres}`, margen, y);
+  y += 6;
+  documento.text(`Apellido(s): ${apellidos}`, margen, y);
+  y += 6;
+  documento.text(`Área: ${area}`, margen, y);
   y += 6;
   documento.text(
     `Fecha de generación: ${new Date().toLocaleString("es-CO")}`,
