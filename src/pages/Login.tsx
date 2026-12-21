@@ -49,10 +49,14 @@ export function Login() {
             {error}
           </p>
         </section>
-        <img
+        <video
           className="login-logo"
-          src={rutaPublica("/icon/sibelok_estatico.gif")}
-          alt="Sibelok"
+          src={rutaPublica("/icon/lobo_sin_fondo.webm")}
+          aria-label="Sibelok"
+          autoPlay
+          loop
+          muted
+          playsInline
         />
       </div>
     </main>
