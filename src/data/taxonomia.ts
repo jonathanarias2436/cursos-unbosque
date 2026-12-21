@@ -9,6 +9,7 @@ export type Entrada = {
   titulo: string;
   descripcion: string;
   documentoPdf?: string;
+  videoMp4?: string;
   modulo?: ConfiguracionModulo;
 };
 
@@ -47,6 +48,9 @@ export const areas: Area[] = [
               rutaPublica(
                 "/documentos/talento-humano/politicas/Politica-de-Gestion-del-Talento-Humano-Administrativo-2026.pdf",
               ),
+            videoMp4: rutaPublica(
+              "/documentos/talento-humano/politicas/Politica-talento-humano-2026/Política_Talento_Humano_2026.mp4",
+            ),
             modulo: configuracionModuloTalentoHumano,
           },
         ],

@@ -622,7 +622,7 @@ h1 {
   width: min(100%, 470px);
   display: grid;
   justify-items: center;
-  gap: 24px;
+  gap: 80px;
 }
 
 .login-card {
@@ -631,15 +631,15 @@ h1 {
   border: 1px solid #dbe5f1;
   border-radius: 14px;
   background: #ffffff;
-  box-shadow: 0 24px 60px rgb(30 41 59 / 1.4%);
 }
 
 .login-logo {
   display: block;
-  width: 190px;
+  width: 76px;
   max-width: 100%;
   height: auto;
   object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
 .login-card h1 {
@@ -730,6 +730,26 @@ h1 {
 .documento-secciones {
   display: grid;
   gap: 12px;
+}
+
+.documento-video {
+  margin: 0 0 24px;
+}
+
+.documento-video video {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  background: #000;
+}
+
+.documento-video figcaption {
+  margin-top: 8px;
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+  text-align: center;
 }
 
 .documento-seccion {

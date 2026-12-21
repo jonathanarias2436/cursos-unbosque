@@ -249,6 +249,7 @@ export function ModulePage() {
         <ModuloEstudio
           moduleId={entrada.id}
           documentoPdf={entrada.documentoPdf}
+          videoMp4={entrada.videoMp4}
           configuracion={configuracionModulo}
         />
       ) : (

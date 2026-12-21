@@ -19,6 +19,7 @@ import type {
 type ModuloEstudioProps = {
   moduleId: string;
   documentoPdf?: string;
+  videoMp4?: string;
   configuracion: ConfiguracionModulo;
 };
 
@@ -39,9 +40,11 @@ const formatearPuntaje = (puntaje: number) =>
 
 function ContenidoDocumento({
   documentoPdf,
+  videoMp4,
   contenido,
 }: {
   documentoPdf?: string;
+  videoMp4?: string;
   contenido: ContenidoSeccion[];
 }) {
   return (
@@ -55,6 +58,15 @@ function ContenidoDocumento({
           importancia del contenido antes de revisar las secciones.
         </p>
       </div>
+
+      {videoMp4 && (
+        <figure className="documento-video">
+          <video src={videoMp4} controls preload="metadata" playsInline>
+            Tu navegador no admite la reproducción de video.
+          </video>
+          <figcaption>Video de presentación de la política</figcaption>
+        </figure>
+      )}
 
       <div className="documento-secciones">
         {contenido.map((seccion, indice) => (
@@ -156,6 +168,7 @@ function Pregunta({
 export function ModuloEstudio({
   moduleId,
   documentoPdf,
+  videoMp4,
   configuracion,
 }: ModuloEstudioProps) {
   const { usuario } = useAuth();
@@ -302,7 +315,11 @@ export function ModuloEstudio({
 
   return (
     <div className="modulo-estudio">
-      <ContenidoDocumento documentoPdf={documentoPdf} contenido={contenido} />
+      <ContenidoDocumento
+        documentoPdf={documentoPdf}
+        videoMp4={videoMp4}
+        contenido={contenido}
+      />
 
       <section className="cuestionario" aria-labelledby="titulo-cuestionario">
         <div className="section-heading">
