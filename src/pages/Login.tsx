@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
+import { rutaPublica } from "../utils/publica";
 
 export function Login() {
   const { usuario, iniciarSesionSimulada } = useAuth();
@@ -30,7 +31,7 @@ export function Login() {
       <section className="login-card" aria-labelledby="login-title">
         <img
           className="login-logo"
-          src="/icon/logo_sebelok_movimi.gif"
+          src={rutaPublica("/icon/logo_sebelok_movimi.gif")}
           alt="Sibelok"
         />
         <p className="eyebrow">Acceso institucional</p>

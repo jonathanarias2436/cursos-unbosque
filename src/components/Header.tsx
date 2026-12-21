@@ -1,4 +1,5 @@
 import { useAuth } from "../auth/AuthContext";
+import { rutaPublica } from "../utils/publica";
 
 type HeaderProps = {
   menuAbierto: boolean;
@@ -29,10 +30,10 @@ export function Header({
 
       <a
         className="brand"
-        href="/"
+        href={import.meta.env.BASE_URL}
         aria-label="Ir al inicio de Universidad El Bosque"
       >
-        <img src="/icon/sibelok-fondo-blanco.png" alt="" />
+        <img src={rutaPublica("/icon/sibelok-fondo-blanco.png")} alt="" />
         <span>Universidad El Bosque</span>
       </a>
 

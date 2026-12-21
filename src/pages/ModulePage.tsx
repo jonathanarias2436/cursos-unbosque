@@ -10,6 +10,7 @@ import {
   encontrarCategoria,
   encontrarEntrada,
 } from "../utils/rutas";
+import { rutaPublica } from "../utils/publica";
 
 export function ModulePage() {
   const { usuario } = useAuth();
@@ -37,7 +38,7 @@ export function ModulePage() {
               >
                 <img
                   className="card-icon"
-                  src="/icon/recursos-humanos.gif"
+                  src={rutaPublica("/icon/recursos-humanos.gif")}
                   aria-hidden="true"
                   alt=""
                 />
@@ -178,8 +179,8 @@ export function ModulePage() {
                 : null;
               const iconoDocumento =
                 mejorPuntaje !== null && mejorPuntaje >= 80
-                  ? "/icon/verificado.gif"
-                  : "/icon/tareas.gif";
+                  ? rutaPublica("/icon/verificado.gif")
+                  : rutaPublica("/icon/tareas.gif");
 
               return (
                 <Link

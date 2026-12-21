@@ -2,6 +2,7 @@ import {
   configuracionModuloTalentoHumano,
   type ConfiguracionModulo,
 } from "./moduloTalentoHumano";
+import { rutaPublica } from "../utils/publica";
 
 export type Entrada = {
   id: string;
@@ -34,7 +35,7 @@ export const areas: Area[] = [
       {
         id: "politicas",
         titulo: "Políticas",
-        icono: "/icon/politica-de-privacidad.gif",
+        icono: rutaPublica("/icon/politica-de-privacidad.gif"),
         entradas: [
           {
             id: "politicas-de-gestion-del-talento-humano-administrativo-2026",
@@ -43,7 +44,9 @@ export const areas: Area[] = [
             descripcion:
               "Documento de estudio con contenido organizado y evaluación de 20 preguntas.",
             documentoPdf:
-              "/documentos/talento-humano/politicas/Politica-de-Gestion-del-Talento-Humano-Administrativo-2026.pdf",
+              rutaPublica(
+                "/documentos/talento-humano/politicas/Politica-de-Gestion-del-Talento-Humano-Administrativo-2026.pdf",
+              ),
             modulo: configuracionModuloTalentoHumano,
           },
         ],
@@ -51,7 +54,7 @@ export const areas: Area[] = [
       {
         id: "gestion-administrativa",
         titulo: "Gestión administrativa",
-        icono: "/icon/gestion.gif",
+        icono: rutaPublica("/icon/gestion.gif"),
         entradas: [
           {
             id: "gestion-documental",
@@ -64,7 +67,7 @@ export const areas: Area[] = [
       {
         id: "gestion-calidad",
         titulo: "Gestión de calidad",
-        icono: "/icon/calidad.gif",
+        icono: rutaPublica("/icon/calidad.gif"),
         entradas: [
           {
             id: "atencion-usuarios",

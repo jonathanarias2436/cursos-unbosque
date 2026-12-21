@@ -1,5 +1,6 @@
 import type { Intento } from "./progreso";
 import { puntajeIntento } from "./progreso";
+import { rutaPublica } from "./publica";
 
 type DatosReportePdf = {
   titulo: string;
@@ -47,7 +48,9 @@ export const generarReportePdf = async ({
   intentosRegistrados,
   intentos,
 }: DatosReportePdf) => {
-  const respuestaLogo = await fetch("/icon/universidad-bosque.png");
+  const respuestaLogo = await fetch(
+    rutaPublica("/icon/universidad-bosque.png"),
+  );
   if (!respuestaLogo.ok) {
     throw new Error("No se pudo cargar el logo institucional.");
   }
