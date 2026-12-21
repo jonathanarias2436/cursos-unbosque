@@ -51,7 +51,7 @@ export function Login() {
         </section>
         <img
           className="login-logo"
-          src={rutaPublica("/icon/logo_sebelok_movimi.gif")}
+          src={rutaPublica("/icon/sibelok_estatico.gif")}
           alt="Sibelok"
         />
       </div>
