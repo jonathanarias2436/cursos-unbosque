@@ -628,8 +628,8 @@ h1 {
 .login-card {
   width: 100%;
   padding: clamp(28px, 7vw, 48px);
-  border: 1px solid #d7e0ec;
-  border-radius: 22px;
+  border: 1px solid #dbe5f1;
+  border-radius: 14px;
   background: #ffffff;
   box-shadow: 0 24px 60px rgb(30 41 59 / 1.4%);
 }
@@ -662,7 +662,7 @@ h1 {
 .login-card input {
   color: #172033;
   background: #ffffff;
-  border-color: #d7e0ec;
+  border-color: #dbe5f1;
 }
 
 .login-card input::placeholder {
