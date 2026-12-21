@@ -614,30 +614,22 @@ h1 {
   place-items: center;
   min-height: 100vh;
   padding: 24px;
-  padding-left: 24px;
-  background:
-    radial-gradient(circle at top left, rgb(59 130 246 / 16%), transparent 40%),
-    var(--fondo);
+  color: #172033;
+  background: #edf3f8;
 }
 
 .login-card {
   width: min(100%, 470px);
   padding: clamp(28px, 7vw, 48px);
-  border: 1px solid var(--borde);
+  border: 1px solid #d7e0ec;
   border-radius: 22px;
-  background: var(--superficie);
-  box-shadow: var(--sombra);
-}
-
-.login-logo {
-  display: block;
-  width: 190px;
-  max-width: 100%;
-  margin: 0 auto 28px;
+  background: #ffffff;
+  box-shadow: 0 24px 60px rgb(30 41 59 / 14%);
 }
 
 .login-card h1 {
   font-size: clamp(2rem, 7vw, 3.2rem);
+  color: #172033;
 }
 
 .login-card form {
@@ -649,6 +641,17 @@ h1 {
 .login-card label {
   font-size: 0.82rem;
   font-weight: 700;
+  color: #172033;
+}
+
+.login-card input {
+  color: #172033;
+  background: #ffffff;
+  border-color: #d7e0ec;
+}
+
+.login-card input::placeholder {
+  color: #718096;
 }
 
 .primary-button {
@@ -658,7 +661,7 @@ h1 {
   border: 0;
   border-radius: 10px;
   color: white;
-  background: var(--acento);
+  background: #fd7519;
   cursor: pointer;
   font-weight: 750;
   text-decoration: none;
@@ -666,7 +669,7 @@ h1 {
 
 .primary-button:hover,
 .primary-button:active {
-  background: #00b383;
+  background: #e86610;
 }
 
 .login-error {
