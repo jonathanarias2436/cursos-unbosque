@@ -49,15 +49,22 @@ export function Login() {
             {error}
           </p>
         </section>
-        <video
-          className="login-logo"
-          src={rutaPublica("/icon/lobo_sin_fondo.webm")}
-          aria-label="Sibelok"
-          autoPlay
-          loop
-          muted
-          playsInline
-        />
+        <div className="login-logo">
+          <img
+            className="login-logo-fallback"
+            src={rutaPublica("/icon/sibelok_estatico.gif")}
+            alt=""
+          />
+          <video
+            className="login-logo-video"
+            src={rutaPublica("/icon/lobo_sin_fondo.webm")}
+            aria-label="Sibelok"
+            autoPlay
+            loop
+            muted
+            playsInline
+          />
+        </div>
       </div>
     </main>
   );
