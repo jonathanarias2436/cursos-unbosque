@@ -618,13 +618,27 @@ h1 {
   background: #edf3f8;
 }
 
-.login-card {
+.login-content {
   width: min(100%, 470px);
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+}
+
+.login-card {
+  width: 100%;
   padding: clamp(28px, 7vw, 48px);
   border: 1px solid #d7e0ec;
   border-radius: 22px;
   background: #ffffff;
   box-shadow: 0 24px 60px rgb(30 41 59 / 14%);
+}
+
+.login-logo {
+  display: block;
+  width: 190px;
+  max-width: 100%;
+  height: auto;
 }
 
 .login-card h1 {
